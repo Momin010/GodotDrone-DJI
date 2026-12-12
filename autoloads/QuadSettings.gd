@@ -6,7 +6,7 @@ signal settings_updated
 
 var quad_settings_path := "%s/Quad.cfg" % Global.config_dir
 
-var angle := 30
+var angle := 0
 var dry_weight := 0.55
 var battery_weight := 0.18
 
@@ -71,7 +71,7 @@ func save_quad_settings() -> void:
 
 
 func reset_quad() -> void:
-	angle = 30
+	angle = 0
 	dry_weight = 0.55
 	battery_weight = 0.18
 

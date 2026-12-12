@@ -2,7 +2,7 @@ extends Camera
 class_name FPVCamera
 
 
-export (float, 90, 180) var fov_h := 150.0 setget set_fov
+export (float, 90, 180) var fov_h := 95.0 setget set_fov
 export (float, 0.001, 1) var clip_near := 0.005
 export (float, 10, 10000) var clip_far := 1000.0
 
