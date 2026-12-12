@@ -24,7 +24,7 @@ func active() -> bool:
 
 
 func csc_held() -> bool:
-	var down: bool = sticks[0] < -0.85 and sticks[3] < -0.85 and abs(sticks[1]) > 0.85 and abs(sticks[2]) > 0.85
+	var down: bool = sticks[0] < -0.85 and sticks[3] > 0.85 and abs(sticks[1]) > 0.85 and abs(sticks[2]) > 0.85
 	if not down:
 		csc_msec = -1
 		return false
