@@ -88,6 +88,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	update_hud_data(delta)
+	if DJIRC.active():
+		var f := global_transform.basis.z
+		$FPVCamera.global_transform.basis = Basis(Vector3.UP, atan2(f.x, f.z))
 	
 	if b_debug and debug_geom:
 		for motor in motors:
