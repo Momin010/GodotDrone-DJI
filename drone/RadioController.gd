@@ -85,27 +85,17 @@ func read_input() -> void:
 	input = [power, yaw, roll, pitch]
 
 
-var dji_armed_by_csc := false
-
-
 func read_dji() -> void:
 	var st: Array = DJIRC.sticks
 	input = [(st[0] + 1) / 2, st[1], st[2], st[3]]
 	if not (target is Drone):
 		return
 	var fc = target.flight_controller
-	if DJIRC.csc_held():
-		if not dji_armed_by_csc:
-			dji_armed_by_csc = true
-			if fc.state_armed:
-				emit_signal("disarm_input")
-			else:
-				fc.input = [0.0, 0.0, 0.0, 0.0]
-				if fc.flight_mode == fc.FlightMode.RATE or fc.flight_mode == fc.FlightMode.AUTO:
-					fc.change_flight_mode(fc.FlightMode.SPEED)
-				emit_signal("arm_input")
-	else:
-		dji_armed_by_csc = false
+	if not fc.state_armed and st[0] > 0.3:
+		if fc.flight_mode == fc.FlightMode.RATE or fc.flight_mode == fc.FlightMode.AUTO:
+			fc.change_flight_mode(fc.FlightMode.SPEED)
+		fc.input = [0.0, 0.0, 0.0, 0.0]
+		emit_signal("arm_input")
 
 
 func simulate_action_event(action_name: String, action_pressed: bool) -> InputEventAction:

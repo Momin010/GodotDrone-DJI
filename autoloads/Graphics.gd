@@ -22,9 +22,9 @@ var graphics_settings_path := "%s/Graphics.cfg" % Global.config_dir
 var graphics_settings := {"window_mode": WindowMode.FULLSCREEN,
 		"resolution": "100",
 		"msaa": GameMSAA.X4,
-		"af": GameAF.X4,
-		"shadows": Shadows.MEDIUM,
-		"fisheye_mode": FisheyeMode.FULL,
+		"af": GameAF.X16,
+		"shadows": Shadows.HIGH,
+		"fisheye_mode": FisheyeMode.OFF,
 		"fisheye_resolution": FisheyeResolution.FISHEYE_720P,
 		"fisheye_msaa": FisheyeMSAA.SAME_AS_GAME}
 var fisheye_resolution := 720
