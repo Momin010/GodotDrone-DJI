@@ -4,7 +4,7 @@ import serial
 REQ = bytes.fromhex("550d04330a06eb3440060174 24".replace(" ", ""))
 OFFS = {"ch0": 13, "ch1": 16, "ch2": 19, "ch3": 22, "dial": 25}
 MAP = {"throttle": "ch2", "yaw": "ch3", "roll": "ch0", "pitch": "ch1"}
-INVERT = {"throttle": False, "yaw": False, "roll": False, "pitch": False}
+INVERT = {"throttle": False, "yaw": False, "roll": False, "pitch": True}
 
 
 def norm(raw):
