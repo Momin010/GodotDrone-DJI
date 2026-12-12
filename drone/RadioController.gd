@@ -75,11 +75,37 @@ func _physics_process(_delta: float) -> void:
 
 
 func read_input() -> void:
+	if DJIRC.active():
+		read_dji()
+		return
 	var power = (Input.get_action_strength("throttle_up") - Input.get_action_strength("throttle_down") + 1) / 2
 	var pitch = Input.get_action_strength("pitch_up") - Input.get_action_strength("pitch_down")
 	var roll = Input.get_action_strength("roll_right") - Input.get_action_strength("roll_left")
 	var yaw = Input.get_action_strength("yaw_right") - Input.get_action_strength("yaw_left")
 	input = [power, yaw, roll, pitch]
+
+
+var dji_armed_by_csc := false
+
+
+func read_dji() -> void:
+	var st: Array = DJIRC.sticks
+	input = [(st[0] + 1) / 2, st[1], st[2], st[3]]
+	if not (target is Drone):
+		return
+	var fc = target.flight_controller
+	if DJIRC.csc_held():
+		if not dji_armed_by_csc:
+			dji_armed_by_csc = true
+			if fc.state_armed:
+				emit_signal("disarm_input")
+			else:
+				fc.input = [0.0, 0.0, 0.0, 0.0]
+				if fc.flight_mode == fc.FlightMode.RATE:
+					fc.change_flight_mode(fc.FlightMode.SPEED)
+				emit_signal("arm_input")
+	else:
+		dji_armed_by_csc = false
 
 
 func simulate_action_event(action_name: String, action_pressed: bool) -> InputEventAction:

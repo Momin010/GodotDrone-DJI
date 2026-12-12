@@ -206,6 +206,7 @@ QuadSettings="*res://autoloads/QuadSettings.gd"
 GameSettings="*res://autoloads/GameSettings.gd"
 Graphics="*res://autoloads/Graphics.gd"
 Audio="*res://autoloads/Audio.gd"
+DJIRC="*res://autoloads/DJIRC.gd"
 
 [display]
 
