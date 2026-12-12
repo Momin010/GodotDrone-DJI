@@ -101,7 +101,7 @@ func read_dji() -> void:
 				emit_signal("disarm_input")
 			else:
 				fc.input = [0.0, 0.0, 0.0, 0.0]
-				if fc.flight_mode == fc.FlightMode.RATE:
+				if fc.flight_mode == fc.FlightMode.RATE or fc.flight_mode == fc.FlightMode.AUTO:
 					fc.change_flight_mode(fc.FlightMode.SPEED)
 				emit_signal("arm_input")
 	else:

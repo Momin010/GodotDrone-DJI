@@ -290,7 +290,7 @@ func get_angles_from_basis() -> void:
 
 
 func is_flight_safe() -> bool:
-	var max_angle := deg2rad(50)
+	var max_angle := deg2rad(75 if DJIRC.active() else 50)
 	var safe := true
 	if abs(angles.x) > max_angle or abs(angles.z) > max_angle:
 		safe = false
@@ -430,7 +430,7 @@ func update_command() -> Array:
 		motor_control[3] = pid_controllers[Controller.PITCH].get_output(angles.x, dt, false)
 	
 	elif flight_mode == FlightMode.SPEED:
-		var bank_limit := deg2rad(35)
+		var bank_limit := deg2rad(25)
 		var flat_vel := basis_flat.xform_inv(lin_vel)
 		pid_controllers[Controller.VERTICAL_SPEED].set_target((pwr - 0.5) * 10.0)
 		motor_control[0] = pid_controllers[Controller.VERTICAL_SPEED].get_output(lin_vel.y, dt, false)
