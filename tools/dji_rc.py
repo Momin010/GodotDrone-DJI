@@ -41,19 +41,27 @@ def find_port():
 
 def main():
     show = "--show" in sys.argv
-    s = find_port()
-    if not s:
-        sys.exit("DJI controller not found. Plug it in with USB-C and turn it on.")
-    print("DJI controller on", s.port, "sending to 127.0.0.1:9777", flush=True)
     udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     while True:
-        ch = read_packet(s)
-        if not ch:
+        s = find_port()
+        if not s:
+            print("Waiting for DJI controller (USB-C, turned on)...", flush=True)
+            time.sleep(1)
             continue
-        v = {k: (-1 if INVERT[k] else 1) * ch[c] for k, c in MAP.items()}
-        udp.sendto(("%.3f,%.3f,%.3f,%.3f" % (v["throttle"], v["yaw"], v["roll"], v["pitch"])).encode(), ("127.0.0.1", 9777))
-        if show:
-            print("\r" + "  ".join("%s %+.2f" % (k, x) for k, x in ch.items()), end="", flush=True)
+        print("DJI controller on", s.port, "sending to 127.0.0.1:9777", flush=True)
+        try:
+            while True:
+                ch = read_packet(s)
+                if not ch:
+                    continue
+                v = {k: (-1 if INVERT[k] else 1) * ch[c] for k, c in MAP.items()}
+                udp.sendto(("%.3f,%.3f,%.3f,%.3f" % (v["throttle"], v["yaw"], v["roll"], v["pitch"])).encode(), ("127.0.0.1", 9777))
+                if show:
+                    print("\r" + "  ".join("%s %+.2f" % (k, x) for k, x in ch.items()), end="", flush=True)
+        except (serial.SerialException, OSError):
+            print("Controller lost, reconnecting...", flush=True)
+            s.close()
+            time.sleep(0.5)
 
 
 if __name__ == "__main__":
